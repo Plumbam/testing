@@ -1,0 +1,24 @@
+{
+  "name": "testing",
+  "version": "1.0.0",
+  "description": "Работа в команде над одним проектом",
+  "main": "cpcimpex.spec.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Plumbam/testing.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Plumbam/testing/issues"
+  },
+  "homepage": "https://github.com/Plumbam/testing#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
