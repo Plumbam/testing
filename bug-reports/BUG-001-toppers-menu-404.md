@@ -98,29 +98,3 @@ for (const link of await links.all()) {
   await expect(link).toHaveAttribute('href', 'https://toppers.cpcimpex.com/');
 }
 ```
-
----
-
-<a id="bug-002"></a>
-
-## 🔗 Связанный баг BUG-002: невалидный SSL-сертификат на toppers.cpcimpex.com
-
-| Поле | Значение |
-|---|---|
-| **Серьёзность** | 🔴 Critical — лендинг услуги недоступен из всех ссылок, в том числе из карточки каталога |
-| **Приоритет** | 🔴 High |
-
-**Шаги:** открыть <https://cpcimpex.com> → нажать на карточку **«Топперы с начинкой под ключ»** в каталоге услуг (ссылка в ней правильная, `https://toppers.cpcimpex.com/`).
-
-**Фактический результат:** браузер блокирует переход и показывает ошибку **`ERR_CERT_COMMON_NAME_INVALID`**. Сервер отдаёт wildcard-сертификат хостинга, а не сертификат домена:
-
-```text
-subject = CN=*.valuehost.ru
-SAN     = DNS:*.valuehost.ru, DNS:valuehost.ru
-issuer  = GlobalSign GCC R6 AlphaSSL CA 2025
-valid   = 11.03.2026 — 12.04.2027
-```
-
-**Ожидаемый результат:** страница открывается по HTTPS без предупреждений, сертификат выписан на `toppers.cpcimpex.com` (или `*.cpcimpex.com`).
-
-**Рекомендация:** выпустить для поддомена сертификат, например бесплатный от Let's Encrypt в панели хостинга. После этого обновить ожидаемый статус карточки № 7 в [testing.md](../testing.md): сейчас там указано `200 OK`.
