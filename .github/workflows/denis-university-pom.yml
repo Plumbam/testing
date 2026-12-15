@@ -1,0 +1,42 @@
+name: Playwright — Денис, набор с Page Object (каталог НИУ ВШЭ)
+
+on:
+  push:
+    branches: [main]
+    paths: ['homework-denis/university-pom/**', '.github/workflows/playwright.yml']
+  pull_request:
+    paths: ['homework-denis/university-pom/**', '.github/workflows/playwright.yml']
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: homework-denis/university-pom
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: homework-denis/university-pom/package-lock.json
+
+      - name: Установка зависимостей
+        run: npm ci
+
+      - name: Установка Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Прогон тестов
+        run: npx playwright test
+
+      - name: Публикация HTML-отчёта
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: homework-denis/university-pom/playwright-report/
+          retention-days: 14
