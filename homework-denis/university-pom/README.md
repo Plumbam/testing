@@ -15,7 +15,7 @@ npx playwright test            # весь набор — одна команда
 npx playwright show-report     # HTML-отчёт: pass/fail, шаги, трейс упавших тестов
 ```
 
-Тот же набор запускается в CI — [`.github/workflows/playwright.yml`](../../.github/workflows/denis-university-pom.yml) (push / pull request → `npm ci` → Chromium → `npx playwright test` → HTML-отчёт артефактом).
+Тот же набор запускается в CI — [`.github/workflows/denis-university-pom.yml`](../../.github/workflows/denis-university-pom.yml) (push / pull request → `npm ci` → Chromium → `npx playwright test` → HTML-отчёт артефактом).
 
 ## Структура
 

@@ -3,9 +3,9 @@ name: Playwright — Денис, набор с Page Object (каталог НИ�
 on:
   push:
     branches: [main]
-    paths: ['homework-denis/university-pom/**', '.github/workflows/playwright.yml']
+    paths: ['homework-denis/university-pom/**', '.github/workflows/denis-university-pom.yml']
   pull_request:
-    paths: ['homework-denis/university-pom/**', '.github/workflows/playwright.yml']
+    paths: ['homework-denis/university-pom/**', '.github/workflows/denis-university-pom.yml']
   workflow_dispatch:
 
 jobs:
