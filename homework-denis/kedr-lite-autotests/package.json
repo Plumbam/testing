@@ -1,0 +1,17 @@
+{
+  "name": "kedr-lite-autotests",
+  "version": "1.0.0",
+  "description": "Автотесты Playwright для Кедр-lite",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "1.64.1"
+  }
+}
