@@ -86,4 +86,4 @@ npx playwright test
 
 ## Что дальше уходит в POM
 
-Локаторы поля поиска, `select` «Показывать по», карточек и счётчика, а также действия «найти», «показать все», «выбрать уровень» — сейчас повторяются в нескольких тестах. В [ДЗ 07](https://github.com/Limmmp/qa-homework/blob/hw07-university-pom/07-university-pom/README.md) они вынесены в Page Object `CatalogPage`.
+Локаторы поля поиска, `select` «Показывать по», карточек и счётчика, а также действия «найти», «показать все», «выбрать уровень» — сейчас повторяются в нескольких тестах. В [ДЗ 07](https://github.com/Plumbam/testing/blob/denis/university-pom/homework-denis/university-pom/README.md) они вынесены в Page Object `CatalogPage`.
